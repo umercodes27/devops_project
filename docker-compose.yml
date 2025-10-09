@@ -1,0 +1,35 @@
+version: '3.9'
+
+services:
+  devops:
+    build: ./smart-task-manager
+    container_name: smart-task-manager
+    ports:
+      - "3000:3000"
+    stdin_open: true
+    tty: true
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    depends_on:
+      - flask-backend
+      - laravel-backend
+
+  flask-backend:
+    build: ./flask-backend
+    container_name: flask-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+
+  laravel-backend:
+    build: ./laravel-backend
+    container_name: laravel-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - APP_KEY=base64:SomeRandomKey=
+    depends_on:
+      - flask-backend
